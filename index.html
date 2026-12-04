@@ -88,7 +88,7 @@ button.pri:hover{background:#b91c1c}
 <div class="bar">
   <div class="ctl">
     <button id="bPrev" title="Titik sebelumnya">◀</button>
-    <button id="bPlay" class="pri">❚❚ Jeda</button>
+    <button id="bPlay" class="pri">▶ Putar</button>
     <button id="bNext" title="Titik berikutnya">▶</button>
     <button id="bReset">↺ Ulangi</button>
     <select id="spd" title="Durasi tiap titik">
@@ -96,7 +96,7 @@ button.pri:hover{background:#b91c1c}
       <option value="6500" selected>Normal</option>
       <option value="4000">Cepat</option>
     </select>
-    <span id="now"></span>
+    <span id="now">Siap • tekan Putar atau ▶</span>
   </div>
   <div class="chips" id="chips"></div>
   <p class="note">Posisi titik berupa perkiraan tingkat kelurahan/kawasan; alamat rumah pribadi sengaja tidak ditampilkan. Sumber data dominan dari detik.com (detikNews, detikJabar, 20detik) dan diolah dari berbagai sumber.</p>
@@ -162,7 +162,8 @@ L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/
   {attribution:"Tiles \u00a9 Esri \u2014 Maxar, Earthstar Geographics, GIS User Community",maxZoom:19}).addTo(map);
 
 var COL = {"Posko":"#ef4444","Gudang/afiliasi":"#f59e0b","Titik pengembangan":"#f59e0b"};
-var markers = [], cur = -1, playing = true, timer = null, popTimer = null, loopTimer = null;
+// playing = false: TIDAK otomatis berjalan saat halaman dibuka
+var markers = [], cur = -1, playing = false, timer = null, popTimer = null, loopTimer = null;
 var chipsEl = document.getElementById("chips");
 
 function applyResponsive(){
@@ -183,7 +184,7 @@ window.addEventListener("orientationchange", function(){ setTimeout(applyRespons
 STEPS.forEach(function(s,i){
   var c = document.createElement("div");
   c.className = "chip"; c.textContent = s.t + " \u2022 " + s.name;
-  c.onclick = function(){ go(i); };
+  c.onclick = function(){ playing=false; go(i); };
   chipsEl.appendChild(c);
 });
 
@@ -277,7 +278,7 @@ document.getElementById("bNext").onclick = function(){ playing=false; go(Math.mi
 document.getElementById("bPrev").onclick = function(){ playing=false; go(Math.max(cur-1,0)); };
 document.getElementById("bReset").onclick = function(){ playing=true; clearTimers(); for(var k=0;k<markers.length;k++){ if(markers[k]) map.removeLayer(markers[k]); markers[k]=null; } cur=-1; go(0); };
 
-go(0);
+// Sengaja TIDAK memanggil go(0) di sini: peta tetap di tampilan awal sampai pengguna menekan tombol.
 })();
 </script>
 </body>

@@ -5,28 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Peta Kronologi Penggeledahan Kasus Dugaan Makar (Nov 2026)</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1120;--panel:#111827;--line:#1f2937;--tx:#f3f4f6;--mu:#9ca3af;--red:#ef4444;--amb:#f59e0b;--grn:#10b981}
+:root{color-scheme:light;--bg:#ffffff;--panel:#111827;--line:#1f2937;--tx:#f3f4f6;--mu:#cbd5e1;--red:#ef4444;--amb:#f59e0b;--grn:#10b981}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-header{padding:10px 16px;border-bottom:1px solid var(--line);background:#0f172a}
-header h1{font-size:.95rem}
+html,body{height:100%;background:#ffffff}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#111827;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header{padding:10px 16px;border-bottom:1px solid var(--line);background:#0f172a;color:var(--tx)}
+header h1{font-size:.95rem;color:#ffffff}
 header p{font-size:.7rem;color:var(--mu);margin-top:2px}
-#map{flex:1;min-height:0;background:#1e293b}
-.bar{background:var(--panel);border-top:1px solid var(--line);padding:8px 12px}
+#map{flex:1;min-height:0;background:#ffffff}
+.bar{background:var(--panel);border-top:1px solid var(--line);padding:8px 12px;color:var(--tx)}
 .ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-button,select{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:6px 11px;font-size:.78rem;cursor:pointer}
+button,select{background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:6px 11px;font-size:.78rem;cursor:pointer}
 button:hover{background:#334155}
 button.pri{background:#dc2626;border-color:#ef4444;color:#fff}
 #now{margin-left:auto;font-size:.74rem;color:var(--mu)}
 .chips{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px}
 .chip{flex:0 0 auto;font-size:.68rem;padding:4px 9px;border-radius:999px;border:1px solid #334155;background:#182235;color:var(--mu);cursor:pointer;white-space:nowrap}
 .chip.on{background:#dc2626;border-color:#ef4444;color:#fff}
-.chip.done{color:#e2e8f0;border-color:#475569}
+.chip.done{color:#f1f5f9;border-color:#475569}
 .note{font-size:.62rem;color:var(--mu);margin-top:6px;line-height:1.4}
 /* Leaflet minimal CSS */
 .leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-layer{position:absolute;left:0;top:0}
-.leaflet-container{overflow:hidden;position:relative;outline:0;touch-action:none}
+.leaflet-container{overflow:hidden;position:relative;outline:0;touch-action:none;background:#ffffff}
 .leaflet-tile{visibility:hidden;user-select:none;max-width:none!important}.leaflet-tile-loaded{visibility:inherit}
 .leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-marker-pane{z-index:600}.leaflet-popup-pane{z-index:700}
 .leaflet-pane>svg{pointer-events:none}.leaflet-map-pane svg{overflow:visible}.leaflet-zoom-animated{transform-origin:0 0}
@@ -40,19 +40,20 @@ button.pri{background:#dc2626;border-color:#ef4444;color:#fff}
 .leaflet-control-attribution{background:rgba(15,23,42,.85);color:#cbd5e1;font-size:10px;padding:0 5px;margin:0!important}
 .leaflet-control-attribution a{color:#93c5fd}
 .leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}
-.leaflet-popup-content-wrapper{padding:1px;text-align:left;background:rgba(15,23,42,.55);color:#f8fafc;border:1px solid rgba(148,163,184,.4);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.45);text-shadow:0 1px 2px rgba(0,0,0,.9)}
-.leaflet-popup-content{margin:12px 14px}
+.leaflet-popup-content-wrapper{padding:1px;text-align:left;background:rgba(15,23,42,.62);color:#ffffff!important;border:1px solid rgba(255,255,255,.35);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.45);text-shadow:0 1px 3px rgba(0,0,0,.95)}
+.leaflet-popup-content{margin:12px 14px;color:#ffffff!important}
 .leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-left:-20px;overflow:hidden;pointer-events:none}
-.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;transform:rotate(45deg);background:rgba(15,23,42,.55)}
-.leaflet-popup-close-button{position:absolute;top:0;right:0;padding:4px 9px;color:#cbd5e1;text-decoration:none;font:18px sans-serif}
-.pop{width:min(290px,74vw);font-size:.76rem;line-height:1.45}
-.pop h3{font-size:.92rem;margin-bottom:2px}
-.pop .dt{color:#fcd34d;font-weight:600;font-size:.74rem;margin-bottom:6px}
-.pop .lb{display:block;color:#cbd5e1;font-weight:600;font-size:.68rem;margin-top:6px}
-.pop .ev{background:rgba(30,41,59,.52);border-left:3px solid var(--red);padding:6px 8px;border-radius:6px;margin-top:6px}
+.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;transform:rotate(45deg);background:rgba(15,23,42,.62)}
+.leaflet-popup-close-button{position:absolute;top:0;right:0;padding:4px 9px;color:#ffffff!important;text-decoration:none;font:18px sans-serif}
+.pop{width:min(290px,74vw);font-size:.76rem;line-height:1.45;color:#f8fafc!important}
+.pop h3{font-size:.95rem;margin-bottom:2px;color:#ffffff!important;font-weight:700}
+.pop .dt{color:#fde047!important;font-weight:600;font-size:.74rem;margin-bottom:6px}
+.pop .lb{display:block;color:#e2e8f0!important;font-weight:600;font-size:.68rem;margin-top:6px}
+.pop .ev{background:rgba(15,23,42,.58);border-left:3px solid var(--red);padding:6px 8px;border-radius:6px;margin-top:6px;color:#ffffff!important}
+.pop .ev b{color:#fecaca!important}
 .tag{display:inline-block;font-size:.64rem;padding:2px 7px;border-radius:999px;font-weight:600;margin-top:6px}
-.ok{background:rgba(16,185,129,.28);color:#6ee7b7}.pt{background:rgba(245,158,11,.28);color:#fcd34d}
-.pop small{color:#cbd5e1;display:block;margin-top:5px}
+.ok{background:rgba(16,185,129,.35);color:#a7f3d0!important}.pt{background:rgba(245,158,11,.35);color:#fde68a!important}
+.pop small{color:#e2e8f0!important;display:block;margin-top:5px}
 </style>
 </head>
 <body>
@@ -82,7 +83,7 @@ button.pri{background:#dc2626;border-color:#ef4444;color:#fff}
 <script>
 (function(){
 if(typeof L==="undefined"){
-  document.getElementById("map").innerHTML='<div style="padding:20px;color:#fca5a5;font-size:.85rem">Gagal memuat pustaka peta (Leaflet). Pastikan koneksi internet aktif lalu muat ulang halaman.</div>';
+  document.getElementById("map").innerHTML='<div style="padding:20px;color:#b91c1c;font-size:.85rem">Gagal memuat pustaka peta (Leaflet). Pastikan koneksi internet aktif lalu muat ulang halaman.</div>';
   return;
 }
 
@@ -156,7 +157,7 @@ function popupHtml(s){
     '<span class="lb">Kategori</span>'+s.cat+
     '<span class="lb">Lokasi</span>'+s.addr+
     '<span class="lb">Pihak terkait</span>'+s.who+
-    '<div class="ev"><b style="color:#fca5a5">Temuan / keterangan penyidik</b><br>'+s.ev+'</div>'+
+    '<div class="ev"><b>Temuan / keterangan penyidik</b><br>'+s.ev+'</div>'+
     '<span class="tag '+(s.ok?'ok':'pt')+'">'+(s.ok?'Tanggal terkonfirmasi':'Tanggal geledah belum dirinci')+'</span>'+
     '<small>Sumber: '+s.src+'</small></div>';
 }

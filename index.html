@@ -132,6 +132,7 @@ var STEPS = [
 var map = L.map("map",{zoomControl:true}).setView([-6.35,106.75],10);
 L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
   {attribution:"Tiles \u00a9 Esri \u2014 Maxar, Earthstar Geographics, GIS User Community",maxZoom:19}).addTo(map);
+window.addEventListener("resize", function(){ map.invalidateSize(); });
 
 var COL = {"Posko":"#ef4444","Gudang/afiliasi":"#f59e0b","Titik pengembangan":"#f59e0b"};
 var markers = [], cur = -1, playing = true, timer = null, popTimer = null;
@@ -160,7 +161,6 @@ function go(i){
   if(i>=STEPS.length){ finish(); return; }
   cur = i;
   var s = STEPS[i];
-  // tampilkan semua titik s.d. i, redupkan yang lama
   for(var k=0;k<STEPS.length;k++){
     if(k<=i && !markers[k]){
       markers[k] = L.circleMarker([STEPS[k].lat,STEPS[k].lng],{radius:9,fillColor:COL[STEPS[k].cat],color:"#fff",weight:2,fillOpacity:.9})
@@ -181,3 +181,36 @@ function go(i){
 function finish(){
   clearTimeout(timer); clearTimeout(popTimer);
   map.closePopup();
+  playing = false; cur = STEPS.length-1;
+  var g = L.featureGroup(markers.filter(Boolean));
+  if(g.getLayers().length) map.flyToBounds(g.getBounds().pad(0.2),{duration:1.8});
+  document.getElementById("bPlay").textContent = "\u25B6 Putar";
+  document.getElementById("now").textContent = "Selesai \u2022 "+STEPS.length+" titik";
+}
+
+function updateUI(){
+  var cs = chipsEl.children;
+  for(var k=0;k<cs.length;k++){ cs[k].className = "chip"+(k===cur?" on":(k<cur?" done":"")); }
+  if(cs[cur]) cs[cur].scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+  document.getElementById("now").textContent = "Titik "+(cur+1)+" / "+STEPS.length;
+  document.getElementById("bPlay").textContent = playing ? "\u275A\u275A Jeda" : "\u25B6 Putar";
+}
+
+document.getElementById("bPlay").onclick = function(){
+  playing = !playing;
+  if(playing){
+    var done = document.getElementById("now").textContent.indexOf("Selesai")===0;
+    if(done){ document.getElementById("bReset").onclick(); }
+    else { go(cur<0?0:cur+1); }
+  }
+  else { clearTimeout(timer); clearTimeout(popTimer); updateUI(); }
+};
+document.getElementById("bNext").onclick = function(){ playing=false; go(Math.min(cur+1,STEPS.length-1)); };
+document.getElementById("bPrev").onclick = function(){ playing=false; go(Math.max(cur-1,0)); };
+document.getElementById("bReset").onclick = function(){ playing=true; clearTimeout(timer); clearTimeout(popTimer); for(var k=0;k<markers.length;k++){ if(markers[k]) map.removeLayer(markers[k]); markers[k]=null; } cur=-1; go(0); };
+
+go(0);
+})();
+</script>
+</body>
+</html>

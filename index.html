@@ -5,24 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Peta Kronologi Penggeledahan Kasus Dugaan Makar (Nov 2026)</title>
 <style>
-:root{color-scheme:light;--bg:#ffffff;--panel:#111827;--line:#1f2937;--tx:#f3f4f6;--mu:#cbd5e1;--red:#ef4444;--amb:#f59e0b;--grn:#10b981}
+:root{color-scheme:light;--bg:#ffffff;--panel:#ffffff;--line:#e5e7eb;--tx:#111827;--mu:#4b5563;--red:#ef4444;--amb:#f59e0b;--grn:#10b981}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#ffffff}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#111827;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-header{padding:10px 16px;border-bottom:1px solid var(--line);background:#0f172a;color:var(--tx)}
-header h1{font-size:.95rem;color:#ffffff}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header{padding:10px 16px;border-bottom:1px solid var(--line);background:#ffffff;color:var(--tx)}
+header h1{font-size:.95rem;color:#111827}
 header p{font-size:.7rem;color:var(--mu);margin-top:2px}
 #map{flex:1;min-height:0;background:#ffffff}
-.bar{background:var(--panel);border-top:1px solid var(--line);padding:8px 12px;color:var(--tx)}
+.bar{background:#ffffff;border-top:1px solid var(--line);padding:8px 12px;color:var(--tx)}
 .ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-button,select{background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:6px 11px;font-size:.78rem;cursor:pointer}
-button:hover{background:#334155}
+button,select{background:#f8fafc;color:#111827;border:1px solid #cbd5e1;border-radius:6px;padding:6px 11px;font-size:.78rem;cursor:pointer}
+button:hover{background:#e2e8f0}
 button.pri{background:#dc2626;border-color:#ef4444;color:#fff}
+button.pri:hover{background:#b91c1c}
 #now{margin-left:auto;font-size:.74rem;color:var(--mu)}
 .chips{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px}
-.chip{flex:0 0 auto;font-size:.68rem;padding:4px 9px;border-radius:999px;border:1px solid #334155;background:#182235;color:var(--mu);cursor:pointer;white-space:nowrap}
+.chip{flex:0 0 auto;font-size:.68rem;padding:4px 9px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:var(--mu);cursor:pointer;white-space:nowrap}
 .chip.on{background:#dc2626;border-color:#ef4444;color:#fff}
-.chip.done{color:#f1f5f9;border-color:#475569}
+.chip.done{color:#0f172a;border-color:#94a3b8;background:#f1f5f9}
 .note{font-size:.62rem;color:var(--mu);margin-top:6px;line-height:1.4}
 /* Leaflet minimal CSS */
 .leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-layer{position:absolute;left:0;top:0}
@@ -58,7 +59,7 @@ button.pri{background:#dc2626;border-color:#ef4444;color:#fff}
 </head>
 <body>
 <header>
-  <h1>Kronologi Penggeledahan Kasus Dugaan Makar &amp; Penyadapan (Bareskrim Polri, Nov 2026)</h1>
+  <h1>Kronologi Penggeledahan Kasus Dugaan Makar &amp; Penyadapan</h1>
   <p>Peta bergerak per titik menurut waktu penggeledahan. Seluruh status masih dugaan/penyidikan.</p>
 </header>
 <div id="map"></div>

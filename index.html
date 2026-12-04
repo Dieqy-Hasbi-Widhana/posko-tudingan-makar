@@ -40,19 +40,19 @@ button.pri{background:#dc2626;border-color:#ef4444;color:#fff}
 .leaflet-control-attribution{background:rgba(15,23,42,.85);color:#cbd5e1;font-size:10px;padding:0 5px;margin:0!important}
 .leaflet-control-attribution a{color:#93c5fd}
 .leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}
-.leaflet-popup-content-wrapper{padding:1px;text-align:left;background:#0f172a;color:#f1f5f9;border:1px solid #334155;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.leaflet-popup-content-wrapper{padding:1px;text-align:left;background:rgba(15,23,42,.55);color:#f8fafc;border:1px solid rgba(148,163,184,.4);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.45);text-shadow:0 1px 2px rgba(0,0,0,.9)}
 .leaflet-popup-content{margin:12px 14px}
 .leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-left:-20px;overflow:hidden;pointer-events:none}
-.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;transform:rotate(45deg);background:#0f172a}
-.leaflet-popup-close-button{position:absolute;top:0;right:0;padding:4px 9px;color:#94a3b8;text-decoration:none;font:18px sans-serif}
+.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;transform:rotate(45deg);background:rgba(15,23,42,.55)}
+.leaflet-popup-close-button{position:absolute;top:0;right:0;padding:4px 9px;color:#cbd5e1;text-decoration:none;font:18px sans-serif}
 .pop{width:min(290px,74vw);font-size:.76rem;line-height:1.45}
 .pop h3{font-size:.92rem;margin-bottom:2px}
 .pop .dt{color:#fcd34d;font-weight:600;font-size:.74rem;margin-bottom:6px}
-.pop .lb{display:block;color:#94a3b8;font-weight:600;font-size:.68rem;margin-top:6px}
-.pop .ev{background:#1e293b;border-left:3px solid var(--red);padding:6px 8px;border-radius:6px;margin-top:6px}
+.pop .lb{display:block;color:#cbd5e1;font-weight:600;font-size:.68rem;margin-top:6px}
+.pop .ev{background:rgba(30,41,59,.52);border-left:3px solid var(--red);padding:6px 8px;border-radius:6px;margin-top:6px}
 .tag{display:inline-block;font-size:.64rem;padding:2px 7px;border-radius:999px;font-weight:600;margin-top:6px}
-.ok{background:rgba(16,185,129,.2);color:#6ee7b7}.pt{background:rgba(245,158,11,.2);color:#fcd34d}
-.pop small{color:#94a3b8;display:block;margin-top:5px}
+.ok{background:rgba(16,185,129,.28);color:#6ee7b7}.pt{background:rgba(245,158,11,.28);color:#fcd34d}
+.pop small{color:#cbd5e1;display:block;margin-top:5px}
 </style>
 </head>
 <body>
@@ -75,7 +75,7 @@ button.pri{background:#dc2626;border-color:#ef4444;color:#fff}
     <span id="now"></span>
   </div>
   <div class="chips" id="chips"></div>
-  <p class="note">Posisi titik berupa perkiraan tingkat kelurahan/kawasan; alamat rumah pribadi sengaja tidak ditampilkan. Berdasarkan pemberitaan Antara, CNN Indonesia, JawaPos, Okezone, Radar Bogor, IDN Times (17–25 Nov 2026).</p>
+  <p class="note">Posisi titik berupa perkiraan tingkat kelurahan/kawasan; alamat rumah pribadi sengaja tidak ditampilkan. Sumber data dominan dari detik.com (detikNews, detikJabar, 20detik) dan diolah dari berbagai sumber.</p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
@@ -88,45 +88,45 @@ if(typeof L==="undefined"){
 
 var STEPS = [
   {id:"cipete", t:"17 Nov", date:"Selasa, 17 November 2026 (malam)", name:"Posko Cipete Utara", cat:"Posko", lat:-6.2645, lng:106.8010,
-   addr:"Kel. Cipete Utara, Kec. Kebayoran Baru, Jakarta Selatan",
+   addr:"Kawasan Cipete, Kel. Cipete Utara, Kec. Kebayoran Baru, Jakarta Selatan",
    who:"Irjen Pol Eko Hadi Santoso (EH)",
-   ev:"Rumah di kawasan Cipete digeledah dan diolah TKP oleh Dittipidum Bareskrim; disebut penyidik sebagai posko yang digunakan EH.",
-   ok:true, src:"Okezone, JawaPos, Antara (18 Nov 2026)"},
+   ev:"Penyidik Dittipidum Bareskrim melakukan penggeledahan dan olah TKP di rumah kawasan Cipete yang menurut Dirtipidum Brigjen Susatyo Purnomo Condro digunakan sebagai posko oleh EH.",
+   ok:true, src:"detik.com (detikNews, 18 & 23 Nov 2026)"},
   {id:"curug", t:"19–20 Nov", date:"Kamis malam 19 Nov – 20 November 2026", name:"Gudang Curug, Tangerang", cat:"Gudang/afiliasi", lat:-6.2530, lng:106.5560,
    addr:"Kawasan Curug, Kabupaten Tangerang, Banten (lokasi persis tidak dirinci)",
-   who:"Terkait Kombes Pol Iman Imanuddin (II) dan Brigjen Pol Tedjo Kusumo (TK)",
-   ev:"Disita 7 laptop, 12 ponsel, 6 CPU, dan 2 server yang menurut penyidik dipindahkan dari posko Cibinong. Pemeriksaan menemukan 6 akun media sosial penyerang pemerintah.",
-   ok:true, src:"Antara, Harian Jogja, IDN Times (20–24 Nov 2026)"},
+   who:"Terkait Brigjen Pol Tedjo Kusumo (TK) dan Kombes Pol Iman Imanuddin (II)",
+   ev:"Satu lokasi gudang di Curug, Tangerang digeledah sejak Kamis malam (19/11). Penyidik menyebut perangkat elektronik disita di lokasi lain di Tangerang dan Jakarta; pada 23 Nov Bareskrim memamerkan 39 barang bukti elektronik (ponsel, laptop, CPU, hard disk).",
+   ok:true, src:"detik.com (detikNews, 20, 21 & 23 Nov 2026)"},
   {id:"sentul", t:"19–20 Nov", date:"19–20 November 2026", name:"Titik Geledah Sentul (Bogor)", cat:"Titik pengembangan", lat:-6.5650, lng:106.8540,
    addr:"Sekitar kawasan Sentul, Kab. Bogor (area perkiraan)",
    who:"Terkait TK dan II",
-   ev:"Satu dari empat lokasi di Bogor (Sentul, Cibinong, sekitar Pakansari) yang digeledah sejak Kamis malam 19 Nov.",
-   ok:true, src:"Antara, RCTI+ (20 Nov 2026)"},
+   ev:"Salah satu titik penggeledahan di Bogor (kawasan Sentul, Cibinong, dan sekitar Pakansari) dalam rangkaian penggeledahan lima lokasi rumah sejak Kamis malam (19/11).",
+   ok:true, src:"detik.com (detikJabar & detikNews, 20 Nov 2026)"},
   {id:"pakansari", t:"19–20 Nov", date:"19–20 November 2026", name:"Titik Geledah Pakansari (Bogor)", cat:"Titik pengembangan", lat:-6.4945, lng:106.8335,
    addr:"Sekitar Kel. Pakansari, Kec. Cibinong, Kab. Bogor (area perkiraan)",
    who:"Terkait TK dan II",
-   ev:"Bagian dari rangkaian penggeledahan lima rumah/lokasi di Bogor–Tangerang yang dikaitkan dengan TK dan II.",
-   ok:true, src:"Antara, RCTI+ (20 Nov 2026)"},
+   ev:"Bagian dari rangkaian penggeledahan lima lokasi di Bogor terkait TK dan II sejak Kamis malam (19/11); menurut detikJabar, lokasi posko berada di Kel. Pakansari, 300 m dari Jl. Raya Tegar Beriman.",
+   ok:true, src:"detik.com (detikJabar, 20 Nov 2026)"},
   {id:"cibinong", t:"20 Nov", date:"Jumat, 20 November 2026", name:"Posko Cibinong", cat:"Posko", lat:-6.4795, lng:106.8345,
-   addr:"Jl. Raya Sirojul Munir, Kel. Tengah, Kec. Cibinong, Kab. Bogor (kawasan rumah makan Ema Anis; ejaan nama bervariasi di media)",
+   addr:"Kawasan kuliner Kec. Cibinong, Kab. Bogor (pantauan detikJabar di Kel. Pakansari, 300 m dari Jl. Raya Tegar Beriman; media lain mencatat Kel. Tengah/Jl. Sirojul Munir)",
    who:"Kombes Pol Iman Imanuddin (II), mantan Kapolres Bogor",
-   ev:"Dipimpin Dirtipidum Brigjen Susatyo Purnomo Condro. Ditemukan dokumen dan spanduk; perangkat elektronik yang dicari tidak ada di lokasi. Disebut tempat permufakatan pada permulaan perbuatan.",
-   ok:true, src:"Antara, JPNN, Radar Bogor, IDN Times (20–21 Nov 2026)"},
+   ev:"Rumah bercat putih di kawasan kuliner ini digeledah Dittipidum dipimpin Brigjen Susatyo. Disita dokumen dan spanduk terkait \u201cpermulaan perbuatan\u201d; perangkat elektronik disita di tempat lain. Pengembangan penggeledahan posko ini turut menjerat tersangka sipil berinisial NE.",
+   ok:true, src:"detik.com (detikNews, detikJabar, 20detik; 20–25 Nov 2026)"},
   {id:"goa", t:"s.d. 23 Nov", date:"Sebelum 23 Nov 2026 (tanggal tidak dirinci)", name:"Posko Jalan Goa", cat:"Posko", lat:-6.2370, lng:106.8005,
-   addr:"Jl. Goa, Kel. Selong, Kec. Kebayoran Baru, Jakarta Selatan",
+   addr:"Jl. Goa, Kec. Kebayoran Baru, Jakarta Selatan",
    who:"Irjen Pol Eko Hadi Santoso (EH)",
-   ev:"Disebut Kabareskrim sebagai salah satu dari lima posko di antara 14 titik yang digeledah dan diolah TKP.",
-   ok:false, src:"Konferensi pers Kabareskrim 23 Nov 2026 (CNN Indonesia, JawaPos)"},
+   ev:"Diungkap Kabareskrim Komjen Asep Safrudin dalam konferensi pers 23 Nov sebagai salah satu dari 5 posko makar di antara 14 titik lokasi yang digeledah dan diolah TKP.",
+   ok:false, src:"detik.com (detikNews, 23 Nov 2026)"},
   {id:"pondok", t:"s.d. 23 Nov", date:"Sebelum 23 Nov 2026 (tanggal tidak dirinci)", name:"Posko Pondok Karya", cat:"Posko", lat:-6.2505, lng:106.8205,
    addr:"Kel. Pela Mampang, Kec. Mampang Prapatan, Jakarta Selatan",
    who:"Irjen Pol Ahrie Sonta Nasution (ASN)",
-   ev:"Salah satu dari lima posko yang diumumkan Kabareskrim.",
-   ok:false, src:"Konferensi pers Kabareskrim 23 Nov 2026 (CNN Indonesia, JawaPos)"},
+   ev:"Salah satu dari lima posko dugaan makar yang diumumkan Kabareskrim pada jumpa pers 23 Nov 2026.",
+   ok:false, src:"detik.com (detikNews, 23 Nov 2026)"},
   {id:"sambas", t:"s.d. 23 Nov", date:"Sebelum 23 Nov 2026 (tanggal tidak dirinci)", name:"Posko Sambas", cat:"Posko", lat:-6.2460, lng:106.7975,
-   addr:"Kel. Kramat Pela, Kec. Kebayoran Baru, Jakarta Selatan (satu media menulis \u201cPosko Balak\u201d)",
+   addr:"Kel. Kramat Pela, Kec. Kebayoran Baru, Jakarta Selatan",
    who:"Irjen Pol Ahrie Sonta Nasution (ASN)",
-   ev:"Salah satu dari lima posko yang diumumkan Kabareskrim. Dari 14 titik, sembilan lainnya berupa rumah, kantor, dan gudang tersangka serta afiliasinya.",
-   ok:false, src:"Konferensi pers Kabareskrim 23 Nov 2026 (CNN Indonesia, JawaPos, Kompas)"}
+   ev:"Salah satu dari lima posko dugaan makar yang diumumkan Kabareskrim. Dari 14 titik, 9 lokasi lainnya berupa rumah, kantor, dan gudang tersangka serta afiliasinya. Barang bukti yang dipamerkan 23 Nov meliputi 39 perangkat elektronik, 501 kaus hitam, 20 bendera One Piece, buku anev, dan uang tunai Rp 735 juta.",
+   ok:false, src:"detik.com (detikNews, 23 Nov 2026)"}
 ];
 
 var map = L.map("map",{zoomControl:true}).setView([-6.35,106.75],10);
@@ -135,7 +135,7 @@ L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/
 window.addEventListener("resize", function(){ map.invalidateSize(); });
 
 var COL = {"Posko":"#ef4444","Gudang/afiliasi":"#f59e0b","Titik pengembangan":"#f59e0b"};
-var markers = [], cur = -1, playing = true, timer = null, popTimer = null;
+var markers = [], cur = -1, playing = true, timer = null, popTimer = null, loopTimer = null;
 var chipsEl = document.getElementById("chips");
 
 STEPS.forEach(function(s,i){
@@ -144,6 +144,12 @@ STEPS.forEach(function(s,i){
   c.onclick = function(){ go(i); };
   chipsEl.appendChild(c);
 });
+
+function clearTimers(){
+  clearTimeout(timer);
+  clearTimeout(popTimer);
+  clearTimeout(loopTimer);
+}
 
 function popupHtml(s){
   return '<div class="pop"><h3>'+s.name+'</h3><div class="dt">'+s.date+'</div>'+
@@ -156,18 +162,28 @@ function popupHtml(s){
 }
 
 function go(i){
-  clearTimeout(timer); clearTimeout(popTimer);
+  clearTimers();
   if(i<0) i=0;
   if(i>=STEPS.length){ finish(); return; }
   cur = i;
   var s = STEPS[i];
   for(var k=0;k<STEPS.length;k++){
     if(k<=i && !markers[k]){
-      markers[k] = L.circleMarker([STEPS[k].lat,STEPS[k].lng],{radius:9,fillColor:COL[STEPS[k].cat],color:"#fff",weight:2,fillOpacity:.9})
-        .bindPopup(popupHtml(STEPS[k]),{maxWidth:320,autoPanPadding:[30,60],closeOnClick:false,autoClose:true}).addTo(map);
+      markers[k] = L.circleMarker([STEPS[k].lat,STEPS[k].lng],{
+        radius:9,
+        fillColor:COL[STEPS[k].cat],
+        color:"#fff",
+        weight:2,
+        opacity:.85,
+        fillOpacity:.35
+      }).bindPopup(popupHtml(STEPS[k]),{maxWidth:320,autoPanPadding:[30,60],closeOnClick:false,autoClose:true}).addTo(map);
     }
     if(k>i && markers[k]){ map.removeLayer(markers[k]); markers[k]=null; }
-    if(markers[k]){ markers[k].setStyle(k===i?{radius:12,weight:3,fillOpacity:1}:{radius:7,weight:1,fillOpacity:.55}); }
+    if(markers[k]){
+      markers[k].setStyle(k===i
+        ? {radius:13,weight:2.5,opacity:.95,fillOpacity:.35}
+        : {radius:7,weight:1.5,opacity:.6,fillOpacity:.18});
+    }
   }
   markers[i].bringToFront();
   updateUI();
@@ -179,13 +195,24 @@ function go(i){
 }
 
 function finish(){
-  clearTimeout(timer); clearTimeout(popTimer);
+  clearTimers();
   map.closePopup();
-  playing = false; cur = STEPS.length-1;
+  cur = STEPS.length-1;
   var g = L.featureGroup(markers.filter(Boolean));
   if(g.getLayers().length) map.flyToBounds(g.getBounds().pad(0.2),{duration:1.8});
-  document.getElementById("bPlay").textContent = "\u25B6 Putar";
-  document.getElementById("now").textContent = "Selesai \u2022 "+STEPS.length+" titik";
+  if(playing){
+    document.getElementById("bPlay").textContent = "\u275A\u275A Jeda";
+    document.getElementById("now").textContent = "Ringkasan \u2022 Mengulang otomatis...";
+    loopTimer = setTimeout(function(){
+      if(!playing) return;
+      for(var k=0;k<markers.length;k++){ if(markers[k]) map.removeLayer(markers[k]); markers[k]=null; }
+      cur = -1;
+      go(0);
+    }, 3800);
+  } else {
+    document.getElementById("bPlay").textContent = "\u25B6 Putar";
+    document.getElementById("now").textContent = "Selesai \u2022 "+STEPS.length+" titik";
+  }
 }
 
 function updateUI(){
@@ -203,11 +230,11 @@ document.getElementById("bPlay").onclick = function(){
     if(done){ document.getElementById("bReset").onclick(); }
     else { go(cur<0?0:cur+1); }
   }
-  else { clearTimeout(timer); clearTimeout(popTimer); updateUI(); }
+  else { clearTimers(); updateUI(); }
 };
 document.getElementById("bNext").onclick = function(){ playing=false; go(Math.min(cur+1,STEPS.length-1)); };
 document.getElementById("bPrev").onclick = function(){ playing=false; go(Math.max(cur-1,0)); };
-document.getElementById("bReset").onclick = function(){ playing=true; clearTimeout(timer); clearTimeout(popTimer); for(var k=0;k<markers.length;k++){ if(markers[k]) map.removeLayer(markers[k]); markers[k]=null; } cur=-1; go(0); };
+document.getElementById("bReset").onclick = function(){ playing=true; clearTimers(); for(var k=0;k<markers.length;k++){ if(markers[k]) map.removeLayer(markers[k]); markers[k]=null; } cur=-1; go(0); };
 
 go(0);
 })();

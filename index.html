@@ -1,653 +1,183 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Peta Interaktif Jaringan Posko Dugaan Makar (Bareskrim Polri Nov–Des 2026)</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <style>
-    :root {
-      --bg-dark: #0b1120;
-      --panel-bg: #111827;
-      --border: #1f2937;
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --red: #ef4444;
-      --amber: #f59e0b;
-      --blue: #3b82f6;
-      --emerald: #10b981;
-      --purple: #a855f7;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg-dark);
-      color: var(--text-main);
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    header {
-      background: #0f172a;
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      z-index: 1000;
-    }
-    .brand h1 { font-size: 1rem; font-weight: 700; letter-spacing: 0.3px; color: #fff; }
-    .brand p { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
-    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    button {
-      background: #1e293b;
-      color: #e2e8f0;
-      border: 1px solid #334155;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    button:hover { background: #334155; }
-    button.active { background: #dc2626; border-color: #ef4444; color: #fff; }
-    .main-container {
-      flex: 1;
-      display: flex;
-      position: relative;
-      overflow: hidden;
-    }
-    aside {
-      width: 370px;
-      background: var(--panel-bg);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      overflow-y: auto;
-      z-index: 900;
-    }
-    .section {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .section-title {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      font-weight: 700;
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    .stat-card {
-      background: #1e293b;
-      padding: 8px 10px;
-      border-radius: 6px;
-      border: 1px solid #273449;
-    }
-    .stat-card .val { font-size: 1rem; font-weight: 700; color: #f8fafc; }
-    .stat-card .lbl { font-size: 0.68rem; color: var(--text-muted); margin-top: 2px; }
-    .filter-group { display: flex; flex-direction: column; gap: 6px; }
-    select {
-      width: 100%;
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid #334155;
-      padding: 7px 10px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-    }
-    .location-list { display: flex; flex-direction: column; gap: 8px; }
-    .loc-item {
-      background: #182235;
-      border: 1px solid #26334d;
-      border-left: 4px solid var(--red);
-      padding: 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: transform 0.12s, background 0.12s;
-    }
-    .loc-item:hover { background: #1e2a40; transform: translateX(2px); }
-    .loc-item.support { border-left-color: var(--amber); }
-    .loc-item.ref { border-left-color: var(--blue); }
-    .loc-item h4 { font-size: 0.85rem; margin-bottom: 3px; color: #fff; }
-    .loc-item .meta { font-size: 0.72rem; color: var(--text-muted); line-height: 1.35; }
-    .badge {
-      display: inline-block;
-      font-size: 0.65rem;
-      padding: 2px 6px;
-      border-radius: 999px;
-      font-weight: 600;
-      margin-top: 5px;
-    }
-    .badge-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
-    .badge-amber { background: rgba(245,158,11,0.2); color: #fcd34d; }
-    .badge-blue { background: rgba(59,130,246,0.2); color: #93c5fd; }
-
-    #map { flex: 1; height: 100%; background: #0f172a; }
-
-    /* Custom Leaflet Popup */
-    .leaflet-popup-content-wrapper {
-      background: #0f172a;
-      color: #f1f5f9;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
-    }
-    .leaflet-popup-tip { background: #0f172a; }
-    .popup-box { width: 310px; font-size: 0.78rem; line-height: 1.45; }
-    .popup-box h3 { font-size: 0.95rem; color: #fff; margin-bottom: 4px; border-bottom: 1px solid #1e293b; padding-bottom: 6px; }
-    .popup-row { margin: 5px 0; }
-    .popup-label { color: #94a3b8; font-weight: 600; font-size: 0.72rem; display: block; }
-    .popup-evidence {
-      background: #1e293b;
-      padding: 7px 9px;
-      border-radius: 6px;
-      margin-top: 6px;
-      font-size: 0.74rem;
-      border-left: 3px solid #ef4444;
-    }
-    .popup-btn {
-      display: inline-block;
-      margin-top: 8px;
-      background: #2563eb;
-      color: #fff !important;
-      text-decoration: none;
-      padding: 5px 10px;
-      border-radius: 5px;
-      font-size: 0.73rem;
-      font-weight: 600;
-    }
-    .popup-btn:hover { background: #1d4ed8; }
-    .legend {
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid #334155;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.72rem;
-      line-height: 1.6;
-      color: #e2e8f0;
-    }
-    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
-    @media (max-width: 820px) {
-      .main-container { flex-direction: column-reverse; }
-      aside { width: 100%; height: 42vh; border-right: none; border-top: 1px solid var(--border); }
-      #map { height: 58vh; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peta Kronologi Penggeledahan Kasus Dugaan Makar (Nov 2026)</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1120;--panel:#111827;--line:#1f2937;--tx:#f3f4f6;--mu:#9ca3af;--red:#ef4444;--amb:#f59e0b;--grn:#10b981}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header{padding:10px 16px;border-bottom:1px solid var(--line);background:#0f172a}
+header h1{font-size:.95rem}
+header p{font-size:.7rem;color:var(--mu);margin-top:2px}
+#map{flex:1;min-height:0;background:#1e293b}
+.bar{background:var(--panel);border-top:1px solid var(--line);padding:8px 12px}
+.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+button,select{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:6px 11px;font-size:.78rem;cursor:pointer}
+button:hover{background:#334155}
+button.pri{background:#dc2626;border-color:#ef4444;color:#fff}
+#now{margin-left:auto;font-size:.74rem;color:var(--mu)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px}
+.chip{flex:0 0 auto;font-size:.68rem;padding:4px 9px;border-radius:999px;border:1px solid #334155;background:#182235;color:var(--mu);cursor:pointer;white-space:nowrap}
+.chip.on{background:#dc2626;border-color:#ef4444;color:#fff}
+.chip.done{color:#e2e8f0;border-color:#475569}
+.note{font-size:.62rem;color:var(--mu);margin-top:6px;line-height:1.4}
+/* Leaflet minimal CSS */
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-layer{position:absolute;left:0;top:0}
+.leaflet-container{overflow:hidden;position:relative;outline:0;touch-action:none}
+.leaflet-tile{visibility:hidden;user-select:none;max-width:none!important}.leaflet-tile-loaded{visibility:inherit}
+.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-marker-pane{z-index:600}.leaflet-popup-pane{z-index:700}
+.leaflet-pane>svg{pointer-events:none}.leaflet-map-pane svg{overflow:visible}.leaflet-zoom-animated{transform-origin:0 0}
+.leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .25s cubic-bezier(0,0,.25,1)}
+.leaflet-pane>svg path.leaflet-interactive{pointer-events:auto;cursor:pointer}
+.leaflet-fade-anim .leaflet-popup{opacity:0;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}
+.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-right{right:0}
+.leaflet-control{position:relative;z-index:800;pointer-events:auto;float:left;clear:both;margin:10px}.leaflet-right .leaflet-control{float:right}
+.leaflet-bottom .leaflet-control{margin-bottom:6px}
+.leaflet-control-zoom a{display:block;width:30px;height:30px;line-height:30px;text-align:center;text-decoration:none;background:#fff;color:#000;border-bottom:1px solid #ccc;font:bold 18px/30px sans-serif}
+.leaflet-control-attribution{background:rgba(15,23,42,.85);color:#cbd5e1;font-size:10px;padding:0 5px;margin:0!important}
+.leaflet-control-attribution a{color:#93c5fd}
+.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}
+.leaflet-popup-content-wrapper{padding:1px;text-align:left;background:#0f172a;color:#f1f5f9;border:1px solid #334155;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.leaflet-popup-content{margin:12px 14px}
+.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-left:-20px;overflow:hidden;pointer-events:none}
+.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;transform:rotate(45deg);background:#0f172a}
+.leaflet-popup-close-button{position:absolute;top:0;right:0;padding:4px 9px;color:#94a3b8;text-decoration:none;font:18px sans-serif}
+.pop{width:min(290px,74vw);font-size:.76rem;line-height:1.45}
+.pop h3{font-size:.92rem;margin-bottom:2px}
+.pop .dt{color:#fcd34d;font-weight:600;font-size:.74rem;margin-bottom:6px}
+.pop .lb{display:block;color:#94a3b8;font-weight:600;font-size:.68rem;margin-top:6px}
+.pop .ev{background:#1e293b;border-left:3px solid var(--red);padding:6px 8px;border-radius:6px;margin-top:6px}
+.tag{display:inline-block;font-size:.64rem;padding:2px 7px;border-radius:999px;font-weight:600;margin-top:6px}
+.ok{background:rgba(16,185,129,.2);color:#6ee7b7}.pt{background:rgba(245,158,11,.2);color:#fcd34d}
+.pop small{color:#94a3b8;display:block;margin-top:5px}
+</style>
 </head>
 <body>
-
 <header>
-  <div class="brand">
-    <h1>PETA SPASIAL POSKO DUGAAN MAKAR &amp; PENYADAPAN ILEGAL (POLRI, NOV–DES 2026)</h1>
-    <p>Pemetaan 5 Posko Utama, Gudang/Pengembangan, Barang Bukti 4 Klaster, dan Titik Referensi Strategis</p>
-  </div>
-  <div class="header-actions">
-    <button id="btnFitAll" onclick="fitAllMarkers()">Lihat Semua Titik</button>
-    <button id="btnToggleNetwork" class="active" onclick="toggleNetwork()">Garis Jaringan: ON</button>
-    <button id="btnToggleRadius" class="active" onclick="toggleRadius()">Radius Target 1–5 km: ON</button>
-    <button onclick="exportGeoJSON()">Unduh GeoJSON</button>
-  </div>
+  <h1>Kronologi Penggeledahan Kasus Dugaan Makar &amp; Penyadapan (Bareskrim Polri, Nov 2026)</h1>
+  <p>Peta bergerak per titik menurut waktu penggeledahan. Seluruh status masih dugaan/penyidikan.</p>
 </header>
-
-<div class="main-container">
-  <aside>
-    <div class="section">
-      <div class="section-title">Statistik Penindakan &amp; Barang Bukti (s.d. 4 Des 2026)</div>
-      <div class="stats-grid">
-        <div class="stat-card"><div class="val">5 Posko</div><div class="lbl">Posko Utama (Jaksel &amp; Bogor)</div></div>
-        <div class="stat-card"><div class="val">14 &rarr; 18</div><div class="lbl">Titik Geledah (Tahap I &amp; II)</div></div>
-        <div class="stat-card"><div class="val">6 + 1</div><div class="lbl">Tersangka Polri + Sipil (NE)</div></div>
-        <div class="stat-card"><div class="val">Rp735 Jt</div><div class="lbl">Uang Tunai (Ferry Alfiand)</div></div>
-        <div class="stat-card"><div class="val">39 + 27 Unit</div><div class="lbl">Elektronik &amp; Server Curug</div></div>
-        <div class="stat-card"><div class="val">501 Kaus</div><div class="lbl">250 ACAB + 251 Tiga Jari</div></div>
-        <div class="stat-card"><div class="val">20 Bendera</div><div class="lbl">One Piece ("One Peace")</div></div>
-        <div class="stat-card"><div class="val">14 Unit + Senpi</div><div class="lbl">5 Mobil, 9 Motor &amp; Senpi Propam</div></div>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-title">Filter Peta Interaktif</div>
-      <div class="filter-group">
-        <select id="filterCategory" onchange="applyFilters()">
-          <option value="ALL">Semua Kategori Titik (11 Lokasi)</option>
-          <option value="posko">5 Posko Utama Makar</option>
-          <option value="support">Gudang &amp; Titik Pengembangan (Bogor/Tangerang)</option>
-          <option value="ref">Titik Referensi Strategis (Target &amp; Penegakan Hukum)</option>
-        </select>
-        <select id="filterSuspect" onchange="applyFilters()">
-          <option value="ALL">Semua Tersangka / Penanggung Jawab</option>
-          <option value="EH">Irjen Eko Hadi Santoso (EH / EHS)</option>
-          <option value="ASN">Irjen Ahrie Sonta Nasution (ASN)</option>
-          <option value="II">Kombes Iman Imanuddin (II / IM)</option>
-          <option value="TK">Brigjen Tedjo Kusumo (TK)</option>
-          <option value="NE">Nur Eko (NE - Tersangka Sipil Siber)</option>
-          <option value="LSP">Jenderal Listyo Sigit Prabowo (LSP)</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="section" style="flex:1;">
-      <div class="section-title">Daftar Titik Lokasi (<span id="countVisible">11</span>)</div>
-      <div id="locationList" class="location-list"></div>
-    </div>
-  </aside>
-
-  <div id="map"></div>
+<div id="map"></div>
+<div class="bar">
+  <div class="ctl">
+    <button id="bPrev" title="Titik sebelumnya">◀</button>
+    <button id="bPlay" class="pri">❚❚ Jeda</button>
+    <button id="bNext" title="Titik berikutnya">▶</button>
+    <button id="bReset">↺ Ulangi</button>
+    <select id="spd" title="Durasi tiap titik">
+      <option value="9000">Lambat</option>
+      <option value="6500" selected>Normal</option>
+      <option value="4000">Cepat</option>
+    </select>
+    <span id="now"></span>
+  </div>
+  <div class="chips" id="chips"></div>
+  <p class="note">Posisi titik berupa perkiraan tingkat kelurahan/kawasan; alamat rumah pribadi sengaja tidak ditampilkan. Berdasarkan pemberitaan Antara, CNN Indonesia, JawaPos, Okezone, Radar Bogor, IDN Times (17–25 Nov 2026).</p>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script>
-  const locations = [
-    {
-      id: "posko-cipete",
-      name: "Posko 1: Posko Cipete Utara",
-      category: "posko",
-      categoryLabel: "Posko Utama Makar",
-      suspects: ["EH", "LSP"],
-      suspectText: "Irjen Pol Eko Hadi Santoso (EH)",
-      klaster: "Klaster Penyadapan & Perencanaan Awal",
-      address: "Jl. Haji Saidi II No. 35, RT 011/RW 07, Kel. Cipete Utara, Kec. Kebayoran Baru, Jakarta Selatan",
-      lat: -6.26520,
-      lng: 106.80220,
-      precision: "Tepat Jalan & Nomor Rumah (Jl. H. Saidi II No. 35)",
-      raidTime: "Selasa, 17 November 2026 (21.00–23.00 WIB)",
-      evidence: "Dokumen perencanaan dan perangkat elektronik. Rumah kontrakan tepat di depan/seberang kediaman EH. Digeledah tim Bareskrim & Polda Metro dikawal Brimob bersenjata (disaksikan Ketua RT 011 M. Indra Prasetyo).",
-      status: "Sudah digeledah & olah TKP; pintu pagar kayu tertutup rapat pasca-geledah."
-    },
-    {
-      id: "posko-goa",
-      name: "Posko 2: Posko Jalan Goa (Selong)",
-      category: "posko",
-      categoryLabel: "Posko Utama Makar",
-      suspects: ["EH", "LSP"],
-      suspectText: "Irjen Pol Eko Hadi Santoso (EH)",
-      klaster: "Klaster Penyadapan & Pengintaian Dekat Kediaman Presiden",
-      address: "Jl. Goa, Kel. Selong, Kec. Kebayoran Baru, Jakarta Selatan (±1 km dari kediaman Presiden di Jl. Kertanegara)",
-      lat: -6.23315,
-      lng: 106.80993,
-      precision: "Centroid Kel. Selong RW 03 (±850m–1km dari Jl. Kertanegara; penamaan 'Jl. Goa' merujuk transkrip rilis Polri/media)",
-      raidTime: "Sekitar pertengahan–akhir Nov 2026 (Dini hari)",
-      evidence: "Rumah 1 lantai bekas sewaan perusahaan yang digunakan sebagai posko penyadapan ilegal ponsel Presiden Prabowo dan tokoh lain.",
-      status: "Dipasang garis polisi (police line) & dua pagar hitam dirantai dari dalam."
-    },
-    {
-      id: "posko-pondok-karya",
-      name: "Posko 3: Posko Kompleks Polri Pondok Karya",
-      category: "posko",
-      categoryLabel: "Posko Utama Makar",
-      suspects: ["ASN", "LSP"],
-      suspectText: "Irjen Pol Ahrie Sonta Nasution (ASN)",
-      klaster: "Klaster Pengarah Operasi & Penyadapan",
-      address: "Kompleks Polri Pondok Karya, Jl. Pondok Karya, Kel. Pela Mampang, Kec. Mampang Prapatan, Jakarta Selatan",
-      lat: -6.24380,
-      lng: 106.82140,
-      precision: "Centroid Kompleks Polri Jl. Pondok Karya, Pela Mampang",
-      raidTime: "Sekitar pertengahan Nov 2026 (Sabtu tengah malam)",
-      evidence: "Terkait operasional ASN sebagai pengarah operasi (penyusunan arahan rapat, penentuan target sadap, perintah surveillance ke TK, mobilisasi dana & penghapusan server).",
-      status: "Sudah digeledah secara senyap pada tengah malam; berada di lingkungan kompleks perumahan Polri."
-    },
-    {
-      id: "posko-sambas",
-      name: "Posko 4: Posko Sambas / Barak",
-      category: "posko",
-      categoryLabel: "Posko Utama Makar",
-      suspects: ["ASN", "TK"],
-      suspectText: "Irjen Pol Ahrie Sonta Nasution (ASN)",
-      klaster: "Klaster Pengarah Operasi, Surveilans & Pergerakan Massa",
-      address: "Kawasan Jl. Sambas, Kel. Kramat Pela, Kec. Kebayoran Baru, Jakarta Selatan",
-      lat: -6.24757,
-      lng: 106.79618,
-      precision: "Ruas Jl. Sambas, Kel. Kramat Pela (nomor rumah tidak dibuka penyidik)",
-      raidTime: "Sebelum 23 November 2026 (Bagian dari 14 titik tahap I)",
-      evidence: "Bagian dari rangkaian 5 posko operasi kelompok ASN & jaringan surveillance lapangan TK.",
-      status: "Teridentifikasi dalam rilis Kabareskrim (23 Nov 2026)."
-    },
-    {
-      id: "posko-cibinong",
-      name: "Posko 5: Posko Cibinong (Kawasan B'Riman / RM Mak Enis)",
-      category: "posko",
-      categoryLabel: "Posko Utama Makar",
-      suspects: ["II", "NE", "TK"],
-      suspectText: "Kombes Pol Iman Imanuddin (II) & Sipil NE",
-      klaster: "Klaster Permulaan Perbuatan, Logistik Aksi & Serangan Siber",
-      address: "Jl. Sirojul Munir (Kawasan B'Riman Kafe & RM Mak Enis), Kel. Tengah / Pakansari, Kec. Cibinong, Kab. Bogor (300 m dari Jl. Tegar Beriman)",
-      lat: -6.47945,
-      lng: 106.82414,
-      precision: "Koridor Jl. Sirojul Munir – Simpang Kodim – Komplek Pemda Cibinong",
-      raidTime: "Jumat, 20 November 2026 (mulai pukul 14.00 WIB)",
-      evidence: "Dokumen permulaan perbuatan, spanduk, serta bukti screenshot pencetakan kaus ACAB & gambar senjata bertulisan huruf Arab (menyeret tersangka sipil NE). Lahan milik Haji Munin disewa Kombes II; garasi berisi 4 mobil klasik/modern.",
-      status: "Dipasang garis polisi melingkari bangunan utama (area garasi tidak di-police line)."
-    },
-    {
-      id: "gudang-curug",
-      name: "Gudang Siber & Elektronik Curug",
-      category: "support",
-      categoryLabel: "Gudang Afiliasi & Elektronik",
-      suspects: ["II", "TK"],
-      suspectText: "Terkait Kombes Iman Imanuddin (II) & Brigjen Tedjo Kusumo (TK)",
-      klaster: "Klaster Serangan Udara (Cyber Troop) & Elektronik",
-      address: "Kecamatan Curug, Kabupaten Tangerang, Banten",
-      lat: -6.24592,
-      lng: 106.56506,
-      precision: "Centroid Kecamatan Curug (Jl. Raya Curug KM 3; alamat gudang spesifik dirahasiakan penyidik)",
-      raidTime: "Kamis malam, 19 November 2026",
-      evidence: "Disita 7 unit laptop, 12 HP, 6 CPU, dan 2 server. Ekstraksi Labfor menemukan 6 akun media sosial penyerang pemerintah yang dioperasikan terkait Kombes II.",
-      status: "Barang bukti disita ke Labfor Dittipidsiber Bareskrim."
-    },
-    {
-      id: "geledah-sentul",
-      name: "Titik Geledah Kawasan Sentul",
-      category: "support",
-      categoryLabel: "Titik Pengembangan Bogor",
-      suspects: ["TK", "II"],
-      suspectText: "Terkait Brigjen Tedjo Kusumo (TK) & Kombes Iman Imanuddin (II)",
-      klaster: "Klaster Surveilans Sekitar Kediaman Presiden (Hambalang)",
-      address: "Kawasan Sentul, Kec. Babakan Madang, Kabupaten Bogor, Jawa Barat",
-      lat: -6.56500,
-      lng: 106.85400,
-      precision: "Centroid Kawasan Sentul (bagian dari 4 rumah di Bogor yang digeledah 19–20 Nov)",
-      raidTime: "19–20 November 2026",
-      evidence: "Perangkat elektronik dan dokumen pendukung dalam rangka pengembangan peran surveillance Brigjen TK dan Kombes II.",
-      status: "Bagian dari rangkaian penggeledahan Bogor–Tangerang."
-    },
-    {
-      id: "geledah-pakansari",
-      name: "Titik Geledah Kawasan Pakansari",
-      category: "support",
-      categoryLabel: "Titik Pengembangan Bogor",
-      suspects: ["II", "TK"],
-      suspectText: "Terkait Kombes Iman Imanuddin (II) & Brigjen Tedjo Kusumo (TK)",
-      klaster: "Klaster Pendukung Lapangan Bogor",
-      address: "Sekitar Kelurahan Pakansari, Kec. Cibinong, Kabupaten Bogor, Jawa Barat",
-      lat: -6.49450,
-      lng: 106.83350,
-      precision: "Centroid Kelurahan Pakansari, Cibinong",
-      raidTime: "19–20 November 2026",
-      evidence: "Bagian dari 5 rumah terkait TK & II di Bogor serta pengembangan menuju penggeledahan serentak 18 lokasi pada 30 Nov 2026.",
-      status: "Dalam pendalaman penyidik Tipidum Bareskrim."
-    },
-    {
-      id: "ref-kertanegara",
-      name: "Referensi Target: Kediaman Kertanegara",
-      category: "ref",
-      categoryLabel: "Titik Referensi Strategis",
-      suspects: ["ALL"],
-      suspectText: "Kediaman Presiden Prabowo Subianto",
-      klaster: "Lokasi Target Surveilans (±1 km dari Posko Jl. Goa)",
-      address: "Jl. Kertanegara No. 4, Kel. Selong, Kec. Kebayoran Baru, Jakarta Selatan",
-      lat: -6.23750,
-      lng: 106.80250,
-      precision: "Alamat Eksplisit",
-      raidTime: "— (Bukan Lokasi Penggeledahan)",
-      evidence: "Titik acuan strategis: jarak ke Posko Jl. Goa hanya sekitar 1 km; ke Posko Sambas ±1,3 km; ke Posko Pondok Karya ±2,2 km; ke Posko Cipete ±3 km.",
-      status: "Titik Referensi Spasial."
-    },
-    {
-      id: "ref-hambalang",
-      name: "Referensi Target: Padepokan Garuda Yaksa (Hambalang)",
-      category: "ref",
-      categoryLabel: "Titik Referensi Strategis",
-      suspects: ["ALL"],
-      suspectText: "Kediaman Pribadi Presiden Prabowo Subianto",
-      klaster: "Konteks Analisis Keamanan (±14 km dari Posko Cibinong)",
-      address: "Kampung Gombong, Desa Bojong Koneng, Kec. Babakan Madang (Hambalang), Kab. Bogor",
-      lat: -6.59800,
-      lng: 106.89500,
-      precision: "Area Hambalang, Bojong Koneng",
-      raidTime: "— (Bukan Lokasi Penggeledahan)",
-      evidence: "Pengamat politik-militer menyebut adanya posko-posko di sekitar Hambalang/Sentul/Cibinong berada di koridor strategis jalur keluar-masuk menuju Kediaman Presiden.",
-      status: "Titik Referensi Spasial."
-    },
-    {
-      id: "ref-bareskrim",
-      name: "Markas Penyidikan: Gedung Bareskrim Mabes Polri",
-      category: "ref",
-      categoryLabel: "Pusat Penyidikan & Barang Bukti",
-      suspects: ["ALL"],
-      suspectText: "Dittipidum & Dittipidsiber Bareskrim + Divpropam Polri",
-      klaster: "Pusat Gelar Perkara & Penyimpanan Barang Bukti",
-      address: "Jl. Trunojoyo No. 3, Kel. Selong, Kec. Kebayoran Baru, Jakarta Selatan",
-      lat: -6.23980,
-      lng: 106.79950,
-      precision: "Alamat Eksplisit",
-      raidTime: "Rilis Pers: 23 Nov, 2 Des, & 4 Des 2026",
-      evidence: "Lokasi pemaparan barang bukti: 39 elektronik, Rp735 juta, 250 kaus ACAB, 251 kaus 3 jari, 20 bendera One Piece, buku anev biru, senjata api + amunisi dari Propam (2 Des), dan 14 kendaraan surveilans (4 Des).",
-      status: "Aktif — Penyidikan Maraton."
+(function(){
+if(typeof L==="undefined"){
+  document.getElementById("map").innerHTML='<div style="padding:20px;color:#fca5a5;font-size:.85rem">Gagal memuat pustaka peta (Leaflet). Pastikan koneksi internet aktif lalu muat ulang halaman.</div>';
+  return;
+}
+
+var STEPS = [
+  {id:"cipete", t:"17 Nov", date:"Selasa, 17 November 2026 (malam)", name:"Posko Cipete Utara", cat:"Posko", lat:-6.2645, lng:106.8010,
+   addr:"Kel. Cipete Utara, Kec. Kebayoran Baru, Jakarta Selatan",
+   who:"Irjen Pol Eko Hadi Santoso (EH)",
+   ev:"Rumah di kawasan Cipete digeledah dan diolah TKP oleh Dittipidum Bareskrim; disebut penyidik sebagai posko yang digunakan EH.",
+   ok:true, src:"Okezone, JawaPos, Antara (18 Nov 2026)"},
+  {id:"curug", t:"19–20 Nov", date:"Kamis malam 19 Nov – 20 November 2026", name:"Gudang Curug, Tangerang", cat:"Gudang/afiliasi", lat:-6.2530, lng:106.5560,
+   addr:"Kawasan Curug, Kabupaten Tangerang, Banten (lokasi persis tidak dirinci)",
+   who:"Terkait Kombes Pol Iman Imanuddin (II) dan Brigjen Pol Tedjo Kusumo (TK)",
+   ev:"Disita 7 laptop, 12 ponsel, 6 CPU, dan 2 server yang menurut penyidik dipindahkan dari posko Cibinong. Pemeriksaan menemukan 6 akun media sosial penyerang pemerintah.",
+   ok:true, src:"Antara, Harian Jogja, IDN Times (20–24 Nov 2026)"},
+  {id:"sentul", t:"19–20 Nov", date:"19–20 November 2026", name:"Titik Geledah Sentul (Bogor)", cat:"Titik pengembangan", lat:-6.5650, lng:106.8540,
+   addr:"Sekitar kawasan Sentul, Kab. Bogor (area perkiraan)",
+   who:"Terkait TK dan II",
+   ev:"Satu dari empat lokasi di Bogor (Sentul, Cibinong, sekitar Pakansari) yang digeledah sejak Kamis malam 19 Nov.",
+   ok:true, src:"Antara, RCTI+ (20 Nov 2026)"},
+  {id:"pakansari", t:"19–20 Nov", date:"19–20 November 2026", name:"Titik Geledah Pakansari (Bogor)", cat:"Titik pengembangan", lat:-6.4945, lng:106.8335,
+   addr:"Sekitar Kel. Pakansari, Kec. Cibinong, Kab. Bogor (area perkiraan)",
+   who:"Terkait TK dan II",
+   ev:"Bagian dari rangkaian penggeledahan lima rumah/lokasi di Bogor–Tangerang yang dikaitkan dengan TK dan II.",
+   ok:true, src:"Antara, RCTI+ (20 Nov 2026)"},
+  {id:"cibinong", t:"20 Nov", date:"Jumat, 20 November 2026", name:"Posko Cibinong", cat:"Posko", lat:-6.4795, lng:106.8345,
+   addr:"Jl. Raya Sirojul Munir, Kel. Tengah, Kec. Cibinong, Kab. Bogor (kawasan rumah makan Ema Anis; ejaan nama bervariasi di media)",
+   who:"Kombes Pol Iman Imanuddin (II), mantan Kapolres Bogor",
+   ev:"Dipimpin Dirtipidum Brigjen Susatyo Purnomo Condro. Ditemukan dokumen dan spanduk; perangkat elektronik yang dicari tidak ada di lokasi. Disebut tempat permufakatan pada permulaan perbuatan.",
+   ok:true, src:"Antara, JPNN, Radar Bogor, IDN Times (20–21 Nov 2026)"},
+  {id:"goa", t:"s.d. 23 Nov", date:"Sebelum 23 Nov 2026 (tanggal tidak dirinci)", name:"Posko Jalan Goa", cat:"Posko", lat:-6.2370, lng:106.8005,
+   addr:"Jl. Goa, Kel. Selong, Kec. Kebayoran Baru, Jakarta Selatan",
+   who:"Irjen Pol Eko Hadi Santoso (EH)",
+   ev:"Disebut Kabareskrim sebagai salah satu dari lima posko di antara 14 titik yang digeledah dan diolah TKP.",
+   ok:false, src:"Konferensi pers Kabareskrim 23 Nov 2026 (CNN Indonesia, JawaPos)"},
+  {id:"pondok", t:"s.d. 23 Nov", date:"Sebelum 23 Nov 2026 (tanggal tidak dirinci)", name:"Posko Pondok Karya", cat:"Posko", lat:-6.2505, lng:106.8205,
+   addr:"Kel. Pela Mampang, Kec. Mampang Prapatan, Jakarta Selatan",
+   who:"Irjen Pol Ahrie Sonta Nasution (ASN)",
+   ev:"Salah satu dari lima posko yang diumumkan Kabareskrim.",
+   ok:false, src:"Konferensi pers Kabareskrim 23 Nov 2026 (CNN Indonesia, JawaPos)"},
+  {id:"sambas", t:"s.d. 23 Nov", date:"Sebelum 23 Nov 2026 (tanggal tidak dirinci)", name:"Posko Sambas", cat:"Posko", lat:-6.2460, lng:106.7975,
+   addr:"Kel. Kramat Pela, Kec. Kebayoran Baru, Jakarta Selatan (satu media menulis \u201cPosko Balak\u201d)",
+   who:"Irjen Pol Ahrie Sonta Nasution (ASN)",
+   ev:"Salah satu dari lima posko yang diumumkan Kabareskrim. Dari 14 titik, sembilan lainnya berupa rumah, kantor, dan gudang tersangka serta afiliasinya.",
+   ok:false, src:"Konferensi pers Kabareskrim 23 Nov 2026 (CNN Indonesia, JawaPos, Kompas)"}
+];
+
+var map = L.map("map",{zoomControl:true}).setView([-6.35,106.75],10);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  {attribution:"Tiles \u00a9 Esri \u2014 Maxar, Earthstar Geographics, GIS User Community",maxZoom:19}).addTo(map);
+
+var COL = {"Posko":"#ef4444","Gudang/afiliasi":"#f59e0b","Titik pengembangan":"#f59e0b"};
+var markers = [], cur = -1, playing = true, timer = null, popTimer = null;
+var chipsEl = document.getElementById("chips");
+
+STEPS.forEach(function(s,i){
+  var c = document.createElement("div");
+  c.className = "chip"; c.textContent = s.t + " \u2022 " + s.name;
+  c.onclick = function(){ go(i); };
+  chipsEl.appendChild(c);
+});
+
+function popupHtml(s){
+  return '<div class="pop"><h3>'+s.name+'</h3><div class="dt">'+s.date+'</div>'+
+    '<span class="lb">Kategori</span>'+s.cat+
+    '<span class="lb">Lokasi</span>'+s.addr+
+    '<span class="lb">Pihak terkait</span>'+s.who+
+    '<div class="ev"><b style="color:#fca5a5">Temuan / keterangan penyidik</b><br>'+s.ev+'</div>'+
+    '<span class="tag '+(s.ok?'ok':'pt')+'">'+(s.ok?'Tanggal terkonfirmasi':'Tanggal geledah belum dirinci')+'</span>'+
+    '<small>Sumber: '+s.src+'</small></div>';
+}
+
+function go(i){
+  clearTimeout(timer); clearTimeout(popTimer);
+  if(i<0) i=0;
+  if(i>=STEPS.length){ finish(); return; }
+  cur = i;
+  var s = STEPS[i];
+  // tampilkan semua titik s.d. i, redupkan yang lama
+  for(var k=0;k<STEPS.length;k++){
+    if(k<=i && !markers[k]){
+      markers[k] = L.circleMarker([STEPS[k].lat,STEPS[k].lng],{radius:9,fillColor:COL[STEPS[k].cat],color:"#fff",weight:2,fillOpacity:.9})
+        .bindPopup(popupHtml(STEPS[k]),{maxWidth:320,autoPanPadding:[30,60],closeOnClick:false,autoClose:true}).addTo(map);
     }
-  ];
-
-  // Inisialisasi Peta
-  const map = L.map("map", { zoomControl: true }).setView([-6.35, 106.78], 11);
-
-  const darkLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-    attribution: "&copy; OpenStreetMap &copy; CARTO",
-    maxZoom: 19
-  }).addTo(map);
-
-  const osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: "&copy; OpenStreetMap contributors",
-    maxZoom: 19
-  });
-
-  const satLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-    attribution: "Tiles &copy; Esri",
-    maxZoom: 19
-  });
-
-  L.control.layers({
-    "Dark Intel Mode (Default)": darkLayer,
-    "OpenStreetMap Detail": osmLayer,
-    "Citra Satelit (Esri)": satLayer
-  }).addTo(map);
-
-  // Legenda
-  const legend = L.control({ position: "bottomright" });
-  legend.onAdd = function() {
-    const div = L.DomUtil.create("div", "legend");
-    div.innerHTML = `
-      <strong>Legenda Peta</strong><br/>
-      <span class="dot" style="background:#ef4444;"></span> 5 Posko Utama Makar<br/>
-      <span class="dot" style="background:#f59e0b;"></span> Gudang &amp; Titik Pengembangan<br/>
-      <span class="dot" style="background:#3b82f6;"></span> Titik Referensi Strategis<br/>
-      <span style="color:#fca5a5;">- - -</span> Garis Jaringan Operasional
-    `;
-    return div;
-  };
-  legend.addTo(map);
-
-  const markerLayer = L.layerGroup().addTo(map);
-  const networkLayer = L.layerGroup().addTo(map);
-  const radiusLayer = L.layerGroup().addTo(map);
-
-  let showNetwork = true;
-  let showRadius = true;
-  const markerMap = {};
-
-  function getColor(cat) {
-    if (cat === "posko") return "#ef4444";
-    if (cat === "support") return "#f59e0b";
-    return "#3b82f6";
+    if(k>i && markers[k]){ map.removeLayer(markers[k]); markers[k]=null; }
+    if(markers[k]){ markers[k].setStyle(k===i?{radius:12,weight:3,fillOpacity:1}:{radius:7,weight:1,fillOpacity:.55}); }
   }
+  markers[i].bringToFront();
+  updateUI();
+  map.flyTo([s.lat,s.lng],15,{duration:1.8});
+  popTimer = setTimeout(function(){
+    if(markers[i]) markers[i].openPopup();
+    if(playing) timer = setTimeout(function(){ go(i+1); }, +document.getElementById("spd").value);
+  }, 2000);
+}
 
-  function buildPopup(loc) {
-    const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${loc.lat},${loc.lng}`;
-    return `
-      <div class="popup-box">
-        <h3>${loc.name}</h3>
-        <div class="popup-row"><span class="popup-label">Kategori &amp; Klaster:</span> ${loc.categoryLabel} &bull; ${loc.klaster}</div>
-        <div class="popup-row"><span class="popup-label">Alamat:</span> ${loc.address}</div>
-        <div class="popup-row"><span class="popup-label">Koordinat &amp; Presisi:</span> <code>${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)}</code><br/><small style="color:#94a3b8;">(${loc.precision})</small></div>
-        <div class="popup-row"><span class="popup-label">Tersangka Terkait:</span> ${loc.suspectText}</div>
-        <div class="popup-row"><span class="popup-label">Waktu Penggeledahan:</span> ${loc.raidTime}</div>
-        <div class="popup-evidence">
-          <strong style="color:#fca5a5;">Barang Bukti &amp; Temuan:</strong><br/>
-          ${loc.evidence}<br/>
-          <small style="color:#cbd5e1;"><em>Status: ${loc.status}</em></small>
-        </div>
-        <a class="popup-btn" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">Buka Titik di Google Maps &rarr;</a>
-      </div>
-    `;
-  }
-
-  function renderSpatialLayers(filtered) {
-    markerLayer.clearLayers();
-    networkLayer.clearLayers();
-    radiusLayer.clearLayers();
-
-    filtered.forEach(loc => {
-      const color = getColor(loc.category);
-      const radiusPx = loc.category === "posko" ? 10 : (loc.category === "support" ? 8 : 8);
-      const marker = L.circleMarker([loc.lat, loc.lng], {
-        radius: radiusPx,
-        fillColor: color,
-        color: "#ffffff",
-        weight: 2,
-        opacity: 1,
-        fillOpacity: 0.9
-      }).bindPopup(buildPopup(loc), { maxWidth: 340 });
-
-      marker.addTo(markerLayer);
-      markerMap[loc.id] = marker;
-    });
-
-    // Garis Jaringan Keterkaitan
-    if (showNetwork) {
-      const edges = [
-        ["posko-goa", "ref-kertanegara", "#ef4444"],
-        ["posko-sambas", "ref-kertanegara", "#ef4444"],
-        ["posko-pondok-karya", "posko-sambas", "#f87171"],
-        ["posko-cipete", "posko-goa", "#f87171"],
-        ["posko-cibinong", "gudang-curug", "#f59e0b"],
-        ["posko-cibinong", "geledah-pakansari", "#f59e0b"],
-        ["posko-cibinong", "geledah-sentul", "#f59e0b"],
-        ["geledah-sentul", "ref-hambalang", "#60a5fa"]
-      ];
-      edges.forEach(([a, b, col]) => {
-        const la = locations.find(x => x.id === a);
-        const lb = locations.find(x => x.id === b);
-        if (la && lb) {
-          L.polyline([[la.lat, la.lng], [lb.lat, lb.lng]], {
-            color: col, weight: 1.8, dashArray: "5, 6", opacity: 0.65
-          }).addTo(networkLayer);
-        }
-      });
-    }
-
-    // Lingkaran Radius Pengawasan di sekitar Kertanegara (1 km) & Hambalang (5 km)
-    if (showRadius) {
-      const kerta = locations.find(x => x.id === "ref-kertanegara");
-      const hamba = locations.find(x => x.id === "ref-hambalang");
-      if (kerta) {
-        L.circle([kerta.lat, kerta.lng], {
-          radius: 1000, color: "#3b82f6", fillColor: "#3b82f6", fillOpacity: 0.08, weight: 1, dashArray: "4,4"
-        }).bindTooltip("Radius 1 km dari Jl. Kertanegara").addTo(radiusLayer);
-      }
-      if (hamba) {
-        L.circle([hamba.lat, hamba.lng], {
-          radius: 5000, color: "#3b82f6", fillColor: "#3b82f6", fillOpacity: 0.06, weight: 1, dashArray: "4,4"
-        }).bindTooltip("Radius 5 km dari Padepokan Hambalang").addTo(radiusLayer);
-      }
-    }
-  }
-
-  function renderSidebar(filtered) {
-    const listEl = document.getElementById("locationList");
-    document.getElementById("countVisible").textContent = filtered.length;
-    listEl.innerHTML = "";
-    filtered.forEach(loc => {
-      const div = document.createElement("div");
-      div.className = `loc-item ${loc.category === "support" ? "support" : (loc.category === "ref" ? "ref" : "")}`;
-      const badgeClass = loc.category === "posko" ? "badge-red" : (loc.category === "support" ? "badge-amber" : "badge-blue");
-      div.innerHTML = `
-        <h4>${loc.name}</h4>
-        <div class="meta">${loc.address}</div>
-        <div class="meta" style="margin-top:3px;color:#cbd5e1;"><strong>PJ:</strong> ${loc.suspectText}</div>
-        <span class="badge ${badgeClass}">${loc.klaster}</span>
-      `;
-      div.onclick = () => {
-        map.flyTo([loc.lat, loc.lng], 15, { duration: 0.9 });
-        setTimeout(() => markerMap[loc.id]?.openPopup(), 450);
-      };
-      listEl.appendChild(div);
-    });
-  }
-
-  function applyFilters() {
-    const cat = document.getElementById("filterCategory").value;
-    const sus = document.getElementById("filterSuspect").value;
-    const filtered = locations.filter(loc => {
-      const okCat = cat === "ALL" || loc.category === cat;
-      const okSus = sus === "ALL" || loc.suspects.includes(sus) || loc.suspects.includes("ALL");
-      return okCat && okSus;
-    });
-    renderSpatialLayers(filtered);
-    renderSidebar(filtered);
-  }
-
-  function fitAllMarkers() {
-    const group = new L.featureGroup(Object.values(markerMap));
-    if (group.getLayers().length > 0) {
-      map.fitBounds(group.getBounds().pad(0.15));
-    }
-  }
-
-  function toggleNetwork() {
-    showNetwork = !showNetwork;
-    const btn = document.getElementById("btnToggleNetwork");
-    btn.classList.toggle("active", showNetwork);
-    btn.textContent = `Garis Jaringan: ${showNetwork ? "ON" : "OFF"}`;
-    applyFilters();
-  }
-
-  function toggleRadius() {
-    showRadius = !showRadius;
-    const btn = document.getElementById("btnToggleRadius");
-    btn.classList.toggle("active", showRadius);
-    btn.textContent = `Radius Target 1–5 km: ${showRadius ? "ON" : "OFF"}`;
-    applyFilters();
-  }
-
-  function exportGeoJSON() {
-    const geojson = {
-      type: "FeatureCollection",
-      features: locations.map(loc => ({
-        type: "Feature",
-        geometry: { type: "Point", coordinates: [loc.lng, loc.lat] },
-        properties: {
-          id: loc.id,
-          name: loc.name,
-          category: loc.categoryLabel,
-          klaster: loc.klaster,
-          address: loc.address,
-          suspects: loc.suspectText,
-          raidTime: loc.raidTime,
-          evidence: loc.evidence,
-          status: loc.status,
-          precision: loc.precision
-        }
-      }))
-    };
-    const blob = new Blob([JSON.stringify(geojson, null, 2)], { type: "application/geo+json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "peta_posko_dugaan_makar_2026.geojson";
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  // Render awal
-  applyFilters();
-  fitAllMarkers();
-</script>
-</body>
-</html>
+function finish(){
+  clearTimeout(timer); clearTimeout(popTimer);
+  map.closePopup();
